@@ -1,0 +1,16 @@
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.7
+python-dotenv>=1.0
+sqlmodel>=0.0.22
+sqlalchemy>=2.0
+aiomysql>=0.2.0
+redis>=5.0
+neo4j>=5.26
+langchain>=0.3
+langchain-openai>=0.2
+langgraph>=0.2
+
+# 测试与契约校验 仅开发环境使用 fastapi TestClient 依赖 httpx
+pytest>=8.0
+httpx>=0.27

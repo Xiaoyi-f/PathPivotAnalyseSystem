@@ -1,0 +1,8 @@
+{
+  "code": 200,
+  "data": {
+    "analyseRules": ["add", "edit", "delete"],
+    "analyseReview": ["decide"]
+  },
+  "msg": "成功"
+}

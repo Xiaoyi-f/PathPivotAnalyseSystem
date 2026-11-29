@@ -1,0 +1,59 @@
+/* 自定义 element 暗黑模式 */
+html.dark {
+  /* wangEditor */
+  --w-e-toolbar-color: #eeeeee;
+  --w-e-toolbar-bg-color: #141414;
+  --w-e-textarea-bg-color: #141414;
+  --w-e-textarea-color: #eeeeee;
+  --w-e-toolbar-active-bg-color: #464646;
+  --w-e-toolbar-border-color: var(--el-border-color-darker);
+  .w-e-bar-item button:hover,
+  .w-e-menu-tooltip-v5::before {
+    color: #eeeeee;
+  }
+
+  /* PathPivot Analyse 内容区暗色增强 */
+  --el-bg-color-page: #070d16;
+  --el-bg-color: #0d1522;
+  --el-fill-color-blank: #0d1522;
+
+  .el-main,
+  .main-box,
+  .table-box,
+  .content-box {
+    background: transparent;
+  }
+
+  .card {
+    background: rgba(10, 18, 30, 0.92) !important;
+    border: 1px solid rgba(0, 194, 184, 0.14);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  }
+
+  .table-box {
+    .card,
+    .table-main,
+    .table-search {
+      background: rgba(10, 18, 30, 0.92);
+      border-color: rgba(0, 194, 184, 0.14);
+    }
+  }
+}
+
+/* 亮色模式：总览/卡片背景与文字对比度 */
+html:not(.dark) {
+  .card {
+    background: var(--el-bg-color) !important;
+    border: 1px solid var(--el-border-color-light);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .table-box {
+    .card,
+    .table-main,
+    .table-search {
+      background: var(--el-bg-color);
+      border-color: var(--el-border-color-light);
+    }
+  }
+}

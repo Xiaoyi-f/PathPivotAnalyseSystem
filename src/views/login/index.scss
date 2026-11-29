@@ -1,0 +1,220 @@
+.login-container {
+  position: relative;
+  height: 100%;
+  min-height: 550px;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, #0b3a45 0%, #07131f 42%, #050b14 100%);
+
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 194, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 194, 184, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+    animation: grid-drift 18s linear infinite;
+  }
+
+  .bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+  }
+
+  .glow-a {
+    top: -80px;
+    left: -40px;
+    width: 360px;
+    height: 360px;
+    background: #00c2b8;
+  }
+
+  .glow-b {
+    right: -60px;
+    bottom: -100px;
+    width: 420px;
+    height: 420px;
+    background: #1d4ed8;
+  }
+
+  .login-box {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 96.5%;
+    height: 94%;
+    padding: 0 50px;
+    background: rgba(8, 18, 32, 0.55);
+    border: 1px solid rgba(0, 194, 184, 0.2);
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+
+    .dark {
+      position: absolute;
+      top: 13px;
+      right: 18px;
+    }
+
+    .login-left {
+      width: 620px;
+      margin-right: 10px;
+
+      .brand-hero {
+        color: #e7fffb;
+        animation: rise 0.7s ease both;
+
+        .brand-name {
+          font-size: 72px;
+          font-weight: 800;
+          letter-spacing: 1px;
+          background: linear-gradient(120deg, #ffffff 10%, #00e0d0 55%, #67e8f9 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+
+        .brand-sub {
+          margin-top: 6px;
+          font-size: 20px;
+          letter-spacing: 3px;
+          color: #7dd3c7;
+          text-transform: uppercase;
+        }
+
+        .brand-desc {
+          max-width: 520px;
+          margin: 24px 0 28px;
+          font-size: 15px;
+          line-height: 1.7;
+          color: rgba(226, 255, 250, 0.78);
+        }
+
+        .hero-flow {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          align-items: center;
+
+          span {
+            padding: 8px 12px;
+            font-size: 13px;
+            color: #d7fffa;
+            background: rgba(0, 194, 184, 0.12);
+            border: 1px solid rgba(0, 194, 184, 0.35);
+            border-radius: 999px;
+          }
+
+          i {
+            width: 22px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00c2b8, transparent);
+            animation: flow 1.4s linear infinite;
+          }
+        }
+      }
+    }
+
+    .login-form {
+      width: 420px;
+      padding: 50px 40px 45px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 14px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+
+      .login-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 45px;
+
+        .login-icon {
+          width: 52px;
+          height: 46px;
+        }
+
+        .logo-text {
+          padding: 0 0 0 16px;
+          margin: 0;
+          font-size: 32px;
+          font-weight: 800;
+          letter-spacing: 0.5px;
+          color: #0f766e;
+          white-space: nowrap;
+        }
+      }
+
+      .el-form-item {
+        margin-bottom: 40px;
+      }
+
+      .login-btn {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 40px;
+        white-space: nowrap;
+
+        .el-button {
+          width: 185px;
+        }
+      }
+    }
+  }
+}
+
+@keyframes grid-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(48px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flow {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media screen and (width <= 1250px) {
+  .login-left {
+    display: none;
+  }
+}
+
+@media screen and (width <= 600px) {
+  .login-form {
+    width: 97% !important;
+  }
+}
+
+html.dark {
+  .login-container .login-box .login-form {
+    background: rgba(20, 24, 33, 0.92);
+
+    .logo-text {
+      color: #5eead4;
+    }
+  }
+}
