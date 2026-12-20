@@ -1,6 +1,6 @@
 services:
   mysql:
-    image: mysql:8.4.13
+    image: mysql:8.4.13.1-oracle
     container_name: pathpivot-maindb
     networks:
       - pathpivot-net
@@ -12,8 +12,15 @@ services:
       - --collation-server=utf8mb4_0900_ai_ci
     volumes:
       - mysql_data:/var/lib/mysql
+      # 首次启动自动初始化 上游库 + 分析库建表 + 种子 + 爬虫 JD 数据
+      - ./init/00_create_maindb.sql:/docker-entrypoint-initdb.d/00_create_maindb.sql:ro
+      - ../sql/001_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ../sql/002_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - ./init/03_captured_jd.sql:/docker-entrypoint-initdb.d/03_captured_jd.sql:ro
+      - ./init/04_maindb_captured_jd.sql:/docker-entrypoint-initdb.d/04_maindb_captured_jd.sql:ro
     ports:
-      - "3306:3306"
+      # 本机 3306 已被其他项目占用 映射到 3307 分析服务容器内仍走 mysql:3306
+      - "3307:3306"
     restart: always
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_PASSWORD}"]
@@ -28,7 +35,6 @@ services:
       - pathpivot-net
     environment:
       NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
-      NEO4J_PLUGINS: '["graph-data-science"]'
       NEO4J_dbms_security_procedures_unrestricted: gds.*
       NEO4J_dbms_security_procedures_allowlist: gds.*
       NEO4J_server_memory_heap_max__size: 2G
@@ -36,6 +42,8 @@ services:
     volumes:
       - neo4j_data:/data
       - neo4j_logs:/logs
+      # 插件目录挂出来 由本机预置 graph-data-science.jar 避免容器内直连下载
+      - ./plugins:/var/lib/neo4j/plugins
     ports:
       - "7474:7474"
       - "7687:7687"
@@ -54,7 +62,9 @@ services:
     restart: always
 
   api:
-    build: .
+    build:
+      context: ..
+      dockerfile: Dockerfile
     container_name: pathpivot-analysis-api
     networks:
       - pathpivot-net
@@ -70,7 +80,8 @@ services:
       JD_TABLE: maindb.captured_jd
       ALLOW_ORIGINS: ${ALLOW_ORIGINS}
     ports:
-      - "8000:8000"
+      # 前端 .env.development 代理指向 127.0.0.1:8001
+      - "8001:8000"
     depends_on:
       mysql:
         condition: service_healthy
